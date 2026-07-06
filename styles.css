@@ -1,0 +1,321 @@
+
+:root {
+  --blue-dark: #141653;
+  --blue-main: #1b546b;
+  --gray: #83a0a1;
+  --cream: #f7f4ec;
+  --text-dark: #1f222a;
+}
+
+/* hazf favasel pishfarz*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*scrol kardan narm zaman link shodan*/
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Vazir", "Tahoma", "Yekan", sans-serif;
+  background-color: var(--cream);
+  color: var(--text-dark);
+  line-height: 1.9;
+  direction: rtl;
+}
+
+/* alig-item = center ==> chideman amoodi vast // justify-content: space-between ==> logo va mennu do gooshe joda
+position: sticky ==> header hengam scroll balaye safhe sabet ast //
+  z-index: 100 ==> header rooye baghye anasor gharar begirad */
+header {
+  height: 100px;
+  background-color: var(--blue-dark);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+}
+
+.logo h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.logo .motto {
+  font-size: 0.8rem;
+  color: var(--cream);
+}
+
+
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+/*text-decoration: none ==> khat zir link hazf mishavad //
+border-bottom: 2px solid transparent ==> khat zir link namaree mishavad va hengam click show mishavad //
+
+ */
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding-bottom: 6px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/*hover = hengam click link ha*/
+nav a:hover {
+  color: var(--blue-main);
+  border-bottom-color: var(--cream);
+}
+
+/*flex-wrap: wrap ==>  agar ja kam bashad onsor mitavanad be khat bad beravad */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 60px;
+  background: linear-gradient(135deg, var(--blue-main) 0%, var(--blue-dark) 100%);
+  color: #ffffff;
+  flex-wrap: wrap;
+}
+
+/*animation: fadeInUp 1s ease-out ==> matn ba animation vared shavad*/
+.hero-text {
+  max-width: 520px;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-text h2 {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+}
+
+.hero-text p {
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+  color: #e4e4d8;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--cream);
+  color: var(--blue-dark);
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.hero-visual {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(122, 223, 239, 0.5), rgba(14, 49, 130, 0.05));
+  border: 3px solid var(--gray);
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/*animation haye shenavar*/
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/*animation haye matni // aval az payyin va namarii shoroa shavad bad por rang shavad bala biaiad va be jaye asli beresad */ 
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.about {
+  padding: 70px 60px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about h2 {
+  font-size: 1.8rem;
+  color: var(--blue-dark);
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.about h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--gray);
+  margin: 10px auto 0;
+}
+
+.about p {
+  font-size: 1rem;
+  color: #33443a;
+}
+
+
+.faculties {
+  padding: 70px 60px;
+  background-color: #eee8d8;
+  text-align: center;
+}
+
+.faculties h2 {
+  font-size: 1.8rem;
+  color: var(--blue-dark);
+  margin-bottom: 40px;
+}
+
+.card-container {
+  display: flex; /*card ha kenar ham*/
+  justify-content: center; /*vasat chin ofoghi*/
+  align-items: stretch;/* ertefa ham andaze*/
+  gap: 30px;/*fasele card ha*/
+  flex-wrap: wrap;/*dar safhe kochak card ha zir ham beravand*/
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 32px 24px;
+  flex: 1;
+  min-width: 240px;
+  max-width: 320px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 4px solid var(--gray);
+}
+
+/*card bala miayad ba saye bishtar mishavad*/
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  color: var(--blue-dark);
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #4a4a4a;
+}
+
+
+.contact {
+  padding: 70px 60px;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact h2 {
+  font-size: 1.8rem;
+  color: var(--blue-dark);
+  margin-bottom: 30px;
+}
+
+.contact-info p {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.contact-info strong {
+  color: var(--blue-main);
+}
+
+
+footer {
+  background-color: var(--blue-dark);
+  color: #ffffff;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+footer p {
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.socials a {
+  color: var(--gray);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.socials a:hover {
+  color: #ffffff;
+}
+
+/*agar size web kochik bood in taghirat emal shavad */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    height: auto;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  nav ul {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 24px;
+  }
+
+  .about, .faculties, .contact {
+    padding: 50px 24px;
+  }
+}
